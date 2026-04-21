@@ -16,7 +16,6 @@
 
 <div class="card">
     <div class="card-body">
-        <!-- Search -->
         <form method="GET" action="{{ route('mahasiswa.index') }}" class="mb-3">
             <div class="input-group" style="max-width:380px;">
                 <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
@@ -24,9 +23,7 @@
                        placeholder="Cari nama atau NIM..."
                        value="{{ $search }}">
                 @if($search)
-                    <a href="{{ route('mahasiswa.index') }}" class="btn btn-outline-secondary">
-                        <i class="bi bi-x"></i>
-                    </a>
+                    <a href="{{ route('mahasiswa.index') }}" class="btn btn-outline-secondary"><i class="bi bi-x"></i></a>
                 @else
                     <button class="btn btn-primary" type="submit">Cari</button>
                 @endif
@@ -106,11 +103,34 @@
         </div>
 
         @if($mahasiswas->hasPages())
-        <div class="d-flex align-items-center justify-content-between mt-3 pt-3 border-top">
+        <div class="d-flex align-items-center justify-content-between mt-3 pt-3 border-top flex-wrap gap-2">
             <small class="text-muted">
-                Menampilkan {{ $mahasiswas->firstItem() }}–{{ $mahasiswas->lastItem() }} dari {{ $mahasiswas->total() }} data
+                Menampilkan <strong>{{ $mahasiswas->firstItem() }}</strong>–<strong>{{ $mahasiswas->lastItem() }}</strong>
+                dari <strong>{{ $mahasiswas->total() }}</strong> data
             </small>
-            {{ $mahasiswas->links() }}
+            <nav>
+                <ul class="pagination pagination-sm mb-0">
+                    @if($mahasiswas->onFirstPage())
+                        <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left"></i></span></li>
+                    @else
+                        <li class="page-item"><a class="page-link" href="{{ $mahasiswas->previousPageUrl() }}"><i class="bi bi-chevron-left"></i></a></li>
+                    @endif
+
+                    @foreach($mahasiswas->getUrlRange(1, $mahasiswas->lastPage()) as $page => $url)
+                        @if($page == $mahasiswas->currentPage())
+                            <li class="page-item active"><span class="page-link">{{ $page }}</span></li>
+                        @else
+                            <li class="page-item"><a class="page-link" href="{{ $url }}">{{ $page }}</a></li>
+                        @endif
+                    @endforeach
+
+                    @if($mahasiswas->hasMorePages())
+                        <li class="page-item"><a class="page-link" href="{{ $mahasiswas->nextPageUrl() }}"><i class="bi bi-chevron-right"></i></a></li>
+                    @else
+                        <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-right"></i></span></li>
+                    @endif
+                </ul>
+            </nav>
         </div>
         @endif
     </div>
