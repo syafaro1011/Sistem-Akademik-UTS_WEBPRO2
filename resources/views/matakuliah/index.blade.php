@@ -133,4 +133,10 @@
         @endif
     </div>
 </div>
+
+<a href="{{ route('matakuliah.print') }}" target="_blank" class="btn btn-sm btn-outline-primary">Print</a>
+
+<a href="{{ url('/matakuliah/export-csv') }}" target="_blank" class="btn btn-sm btn-outline-success">Export CSV</a>
+
+<a href="{{ url('/matakuliah/export-excel') }}" target="_blank" class="btn btn-sm btn-outline-success">Export Excel</a>
 @endsection

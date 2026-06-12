@@ -135,4 +135,10 @@
         @endif
     </div>
 </div>
+
+<a href="{{ route('mahasiswa.print') }}" target="_blank" class="btn btn-sm btn-outline-primary">Print</a>
+
+<a href="{{ url('/mahasiswa/export-csv') }}" target="_blank" class="btn btn-sm btn-outline-success">Export CSV</a>
+
+<a href="{{ url('/mahasiswa/export-excel') }}" target="_blank" class="btn btn-sm btn-outline-success">Export Excel</a>
 @endsection

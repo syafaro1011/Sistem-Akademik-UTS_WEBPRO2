@@ -31,4 +31,40 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Matakuliah
     Route::resource('matakuliah', MatakuliahController::class)->except(['show']);
+
+    //Export PDF / excel mahasiswa
+    Route::get('/mahasiswa/export-csv', [MahasiswaController::class, 'exportCsv'])
+    ->name('mahasiswa.export');
+
+    Route::get('/mahasiswa/export-excel', [MahasiswaController::class, 'exportExcel'])
+        ->name('mahasiswa.export.excel');
+
+    Route::get('/mahasiswa/print', [MahasiswaController::class, 'print'])
+    ->name('mahasiswa.print');
+
+    Route::resource('mahasiswa', MahasiswaController::class);
+
+    //Export PDF / excel jurusan
+    Route::get('/jurusan/export-csv', [JurusanController::class, 'exportCsv'])
+    ->name('jurusan.export');
+
+    Route::get('/jurusan/export-excel', [JurusanController::class, 'exportExcel'])
+        ->name('jurusan.excel');
+
+    Route::get('/jurusan/print', [JurusanController::class, 'print'])
+    ->name('jurusan.print');
+
+    Route::resource('jurusan', JurusanController::class);
+
+     //Export PDF / excel matakuliah
+     Route::get('/matakuliah/export-csv', [MatakuliahController::class, 'exportCsv'])
+     ->name('matakuliah.export');
+
+     Route::get('/matakuliah/export-excel', [MatakuliahController::class, 'exportExcel'])
+         ->name('matakuliah.excel');
+
+     Route::get('/matakuliah/print', [MatakuliahController::class, 'print'])
+     ->name('matakuliah.print');
+
+     Route::resource('matakuliah', MatakuliahController::class);
 });

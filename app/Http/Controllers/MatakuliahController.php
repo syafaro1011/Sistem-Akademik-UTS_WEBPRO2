@@ -66,4 +66,56 @@ class MatakuliahController extends Controller
         $matakuliah->delete();
         return redirect()->route('matakuliah.index')->with('success', 'Matakuliah berhasil dihapus!');
     }
+
+    public function exportCsv() {
+        $fileName = 'matakuliah.csv';
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="'. $fileName .'"',
+        ];
+
+        $callback = function() {
+            $file = fopen('php://output', 'w');
+            fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
+
+            fputcsv($file, [
+                'ID',
+                'Matakuliah', 
+                'SKS', 
+                'Jurusan'
+            ], ';');
+
+
+            $matakuliah = Matakuliah::with('jurusan')->get();
+            foreach ($matakuliah as $item) {
+
+                fputcsv($file, [
+                    $item->id,
+                    $item->nama_matakuliah,
+                    $item->sks,
+                    $item->jurusan->nama_jurusan ?? '-'
+                ], ';');
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    public function print()
+    {
+        $matakuliah = Matakuliah::with('jurusan')->get();
+        return view('matakuliah.print', compact('matakuliah'));
+    }
+
+    public function exportExcel() {
+        $matakuliah = Matakuliah::with('jurusan')->get();
+
+        return response()
+            ->view('matakuliah.excel', compact('matakuliah'))
+            ->header('Content-Type', 'application/vnd.ms-excel')
+            ->header('Content-Disposition', 'attachment; filename="matakuliah.xls"');
+    }
+
 }

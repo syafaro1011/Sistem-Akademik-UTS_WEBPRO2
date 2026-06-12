@@ -67,4 +67,57 @@ class MahasiswaController extends Controller
         $mahasiswa->delete();
         return redirect()->route('mahasiswa.index')->with('success', 'Mahasiswa berhasil dihapus!');
     }
+
+    public function exportCsv() {
+        $fileName = 'mahasiswa.csv';
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="'. $fileName .'"',
+        ];
+
+        $callback = function() {
+            $file = fopen('php://output', 'w');
+            fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
+
+            fputcsv($file, [
+                'ID',
+                'NIM', 
+                'Nama', 
+                'Jurusan'
+            ], ';');
+
+
+            $mahasiswa = Mahasiswa::with('jurusan')->get();
+            foreach ($mahasiswa as $item) {
+
+                fputcsv($file, [
+                    $item->id,
+                    $item->nim,
+                    $item->nama,
+                    $item->jurusan->nama_jurusan ?? '-'
+                ], ';');
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    public function print()
+    {
+        $mahasiswa = Mahasiswa::with('jurusan')->get();
+        return view('mahasiswa.print', compact('mahasiswa'));
+    }
+
+    public function exportExcel() {
+        $mahasiswa = Mahasiswa::with('jurusan')->get();
+
+        return response()
+            ->view('mahasiswa.excel', compact('mahasiswa'))
+            ->header('Content-Type', 'application/vnd.ms-excel')
+            ->header('Content-Disposition', 'attachment; filename="mahasiswa.xls"');
+    }
+
+    
 }
